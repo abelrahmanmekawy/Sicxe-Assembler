@@ -1,0 +1,121 @@
+==============================================================================
+ANVIL  |  one-pass SIC/XE assembler  |  trace
+program SPEC     start 001000   length 000011   entry 001003   errors 0
+==============================================================================
+
+PART 1 - REARRANGEMENT (R1)
+------------------------------------------------------------------------------
+1 of 1 variables moved under START
+
+  MOVED      ALPHA    source line 2 -> line 2
+
+PART 2 - THE PASS, ONE BLOCK PER LINE (R7)
+------------------------------------------------------------------------------
+
+#001  LOCCTR 001000  |  SPEC     START    1000
+  object code : (none)
+  - program 'SPEC' starts at 001000
+  symbol table
+      (no symbols yet)
+  literal table
+      (no literals yet)
+  records so far
+      HSPEC  001000000000
+
+#002  LOCCTR 001000  |  ALPHA    RESW     1
+  object code : (none)
+  - ALPHA := 001000
+  - reserve 3 bytes, no object code
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      ALPHA      001000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSPEC  001000000000
+
+#003  LOCCTR 001003  |           LDA      #5
+  object code : 010005
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      ALPHA      001000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSPEC  001000000000
+      T00100303000010005      <-- open record
+
+#004  LOCCTR 001006  |          +STA      BETA
+  object code : 0F100000 (dummy zeros)
+  - BETA is not known yet: dummy zeros written at 001006, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      ALPHA      001000   yes      -
+      BETA       ------   NO       001006 (line 4)
+  literal table
+      (no literals yet)
+  records so far
+      HSPEC  001000000000
+      T001003070000100050F100000      <-- open record
+
+#005  LOCCTR 00100A  |          +STA      ALPHA
+  object code : 0F101000
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      ALPHA      001000   yes      -
+      BETA       ------   NO       001006 (line 4)
+  literal table
+      (no literals yet)
+  records so far
+      HSPEC  001000000000
+      T0010030B01F0100050F1000000F101000
+
+#006  LOCCTR 00100E  |  BETA     RSUB
+  object code : 4F0000
+  - BETA := 00100E
+  - open T record closed before 1 correction
+  - BETA: rewrite 001006 as 0F10100E (mask 01F)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      ALPHA      001000   yes      -
+      BETA       00100E   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSPEC  001000000000
+      T0010030B01F0100050F1000000F101000
+      T0010060401F0F10100E
+      T00100E030004F0000      <-- open record
+
+#007  LOCCTR 001011  |           END
+  object code : (none)
+  - no literal is waiting for a pool
+  - program length 000011, entry point 001003
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      ALPHA      001000   yes      -
+      BETA       00100E   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSPEC  001000000011
+      T0010030B01F0100050F1000000F101000
+      T0010060401F0F10100E
+      T00100E030004F0000
+      E001003
+
+PART 3 - RESULT
+------------------------------------------------------------------------------
+final symbol table
+  SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+  ALPHA      001000   yes      -
+  BETA       00100E   yes      -
+final literal table
+  (no literals yet)
+object program
+  HSPEC  001000000011
+  T0010030B01F0100050F1000000F101000
+  T0010060401F0F10100E
+  T00100E030004F0000
+  E001003
+errors: 0

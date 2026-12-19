@@ -1,0 +1,188 @@
+==============================================================================
+ANVIL  |  one-pass SIC/XE assembler  |  trace
+program LIMIT    start 000000   length 000BCE   entry 000003   errors 0
+==============================================================================
+
+PART 1 - REARRANGEMENT (R1)
+------------------------------------------------------------------------------
+1 of 2 variables moved under START
+
+  MOVED      NEAR     source line 5 -> line 3
+  STAYS      FAR      at line 10: 'LATE LDA FAR' (source line 8) would need displacement -3016, outside -2048..2047
+
+PART 2 - THE PASS, ONE BLOCK PER LINE (R7)
+------------------------------------------------------------------------------
+
+#001  LOCCTR ------  |  . R1 in action: FAR cannot move to the top because LATE would then be out of range
+      (comment line, state unchanged)
+
+#002  LOCCTR 000000  |  LIMIT    START    0
+  object code : (none)
+  - program 'LIMIT' starts at 000000
+  symbol table
+      (no symbols yet)
+  literal table
+      (no literals yet)
+  records so far
+      HLIMIT 000000000000
+
+#003  LOCCTR 000000  |  NEAR     RESW     1
+  object code : (none)
+  - NEAR := 000000
+  - reserve 3 bytes, no object code
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      NEAR       000000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HLIMIT 000000000000
+
+#004  LOCCTR 000003  |  BEGIN    LDA      NEAR              NEAR moves to the top without trouble
+  object code : 032FFA
+  - BEGIN := 000003
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      NEAR       000000   yes      -
+      BEGIN      000003   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HLIMIT 000000000000
+      T00000303000032FFA      <-- open record
+
+#005  LOCCTR 000006  |           STA      NEAR
+  object code : 0F2FF7
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      NEAR       000000   yes      -
+      BEGIN      000003   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HLIMIT 000000000000
+      T00000306000032FFA0F2FF7      <-- open record
+
+#006  LOCCTR 000009  |          +J        LATE
+  object code : 3F100000 (dummy zeros)
+  - LATE is not known yet: dummy zeros written at 000009, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      NEAR       000000   yes      -
+      BEGIN      000003   yes      -
+      LATE       ------   NO       000009 (line 6)
+  literal table
+      (no literals yet)
+  records so far
+      HLIMIT 000000000000
+      T0000030A000032FFA0F2FF73F100000      <-- open record
+
+#007  LOCCTR 00000D  |           RESB     3000              unlabeled filler: it never moves
+  object code : (none)
+  - reserve 3000 bytes, no object code
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      NEAR       000000   yes      -
+      BEGIN      000003   yes      -
+      LATE       ------   NO       000009 (line 6)
+  literal table
+      (no literals yet)
+  records so far
+      HLIMIT 000000000000
+      T0000030A000032FFA0F2FF73F100000
+
+#008  LOCCTR 000BC5  |  LATE     LDA      FAR               3000 bytes below the top, FAR must stay close
+  object code : 032000 (dummy zeros)
+  - LATE := 000BC5
+  - open T record closed before 1 correction
+  - LATE: rewrite 000009 as 3F100BC5 (mask 01F)
+  - FAR is not known yet: dummy zeros written at 000BC5, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      NEAR       000000   yes      -
+      BEGIN      000003   yes      -
+      LATE       000BC5   yes      -
+      FAR        ------   NO       000BC5 (line 8)
+  literal table
+      (no literals yet)
+  records so far
+      HLIMIT 000000000000
+      T0000030A000032FFA0F2FF73F100000
+      T0000090401F3F100BC5
+      T000BC503000032000      <-- open record
+
+#009  LOCCTR 000BC8  |           RSUB
+  object code : 4F0000
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      NEAR       000000   yes      -
+      BEGIN      000003   yes      -
+      LATE       000BC5   yes      -
+      FAR        ------   NO       000BC5 (line 8)
+  literal table
+      (no literals yet)
+  records so far
+      HLIMIT 000000000000
+      T0000030A000032FFA0F2FF73F100000
+      T0000090401F3F100BC5
+      T000BC5060000320004F0000      <-- open record
+
+#010  LOCCTR 000BCB  |  FAR      RESW     1
+  object code : (none)
+  - FAR := 000BCB
+  - open T record closed before 1 correction
+  - FAR: rewrite 000BC5 as 032003 (mask 000)
+  - reserve 3 bytes, no object code
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      NEAR       000000   yes      -
+      BEGIN      000003   yes      -
+      LATE       000BC5   yes      -
+      FAR        000BCB   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HLIMIT 000000000000
+      T0000030A000032FFA0F2FF73F100000
+      T0000090401F3F100BC5
+      T000BC5060000320004F0000
+      T000BC503000032003
+
+#011  LOCCTR 000BCE  |           END      BEGIN
+  object code : (none)
+  - no literal is waiting for a pool
+  - program length 000BCE, entry point 000003
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      NEAR       000000   yes      -
+      BEGIN      000003   yes      -
+      LATE       000BC5   yes      -
+      FAR        000BCB   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HLIMIT 000000000BCE
+      T0000030A000032FFA0F2FF73F100000
+      T0000090401F3F100BC5
+      T000BC5060000320004F0000
+      T000BC503000032003
+      E000003
+
+PART 3 - RESULT
+------------------------------------------------------------------------------
+final symbol table
+  SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+  NEAR       000000   yes      -
+  BEGIN      000003   yes      -
+  LATE       000BC5   yes      -
+  FAR        000BCB   yes      -
+final literal table
+  (no literals yet)
+object program
+  HLIMIT 000000000BCE
+  T0000030A000032FFA0F2FF73F100000
+  T0000090401F3F100BC5
+  T000BC5060000320004F0000
+  T000BC503000032003
+  E000003
+errors: 0

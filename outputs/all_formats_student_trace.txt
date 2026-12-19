@@ -1,0 +1,427 @@
+==============================================================================
+ANVIL  |  one-pass SIC/XE assembler  |  trace
+program TOUR     start 000000   length 000045   entry 00000C   errors 0
+==============================================================================
+
+PART 1 - REARRANGEMENT (R1)
+------------------------------------------------------------------------------
+2 of 3 variables moved under START
+
+  MOVED      VALUE    source line 20 -> line 3
+  STAYS      PTR      at line 22: a WORD whose operand is a label is never moved
+  MOVED      LIST     source line 22 -> line 4
+
+PART 2 - THE PASS, ONE BLOCK PER LINE (R7)
+------------------------------------------------------------------------------
+
+#001  LOCCTR ------  |  . Every format, every addressing mode, in one small program
+      (comment line, state unchanged)
+
+#002  LOCCTR 000000  |  TOUR     START    0
+  object code : (none)
+  - program 'TOUR' starts at 000000
+  symbol table
+      (no symbols yet)
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+
+#003  LOCCTR 000000  |  VALUE    WORD     7
+  object code : 000007
+  - VALUE := 000000
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007      <-- open record
+
+#004  LOCCTR 000003  |  LIST     RESW     3
+  object code : (none)
+  - LIST := 000003
+  - reserve 9 bytes, no object code
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+
+#005  LOCCTR 00000C  |  FIRST    FIX                        format 1 (one byte)
+  object code : C4
+  - FIRST := 00000C
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C01000C4      <-- open record
+
+#006  LOCCTR 00000D  |           CLEAR    A                 format 2 (register)
+  object code : B400
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C03000C4B400      <-- open record
+
+#007  LOCCTR 00000F  |           COMPR    A,S               format 2 (two registers)
+  object code : A004
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C05000C4B400A004      <-- open record
+
+#008  LOCCTR 000011  |           SHIFTL   A,4               format 2 (register and count)
+  object code : A403
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C07000C4B400A004A403      <-- open record
+
+#009  LOCCTR 000013  |           ADDK     X,5               format 5: F8 10 05
+  object code : F81005
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C0A000C4B400A004A403F81005      <-- open record
+
+#010  LOCCTR 000016  |           SUBK     T,200             format 5
+  object code : F950C8
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C0D000C4B400A004A403F81005F950C8      <-- open record
+
+#011  LOCCTR 000019  |           LDA      VALUE             format 3, simple
+  object code : 032FE4
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C10000C4B400A004A403F81005F950C8032FE4      <-- open record
+
+#012  LOCCTR 00001C  |           LDA      #3                format 3, immediate constant
+  object code : 010003
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C13000C4B400A004A403F81005F950C8032FE4010003      <-- open record
+
+#013  LOCCTR 00001F  |           LDA      #VALUE            format 3, immediate label (PC-relative)
+  object code : 012FDE
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C16000C4B400A004A403F81005F950C8032FE4010003012FDE      <-- open record
+
+#014  LOCCTR 000022  |           LDA      @PTR              format 3, indirect
+  object code : 022000 (dummy zeros)
+  - PTR is not known yet: dummy zeros written at 000022, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+      PTR        ------   NO       000022 (line 14)
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C19000C4B400A004A403F81005F950C8032FE4010003012FDE022000      <-- open record
+
+#015  LOCCTR 000025  |           LDA      LIST,X            format 3, indexed
+  object code : 03AFDB
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+      PTR        ------   NO       000022 (line 14)
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C1C000C4B400A004A403F81005F950C8032FE4010003012FDE02200003AFDB      <-- open record
+
+#016  LOCCTR 000028  |          +LDA      VALUE             format 4: 20-bit address
+  object code : 03100000
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+      PTR        ------   NO       000022 (line 14)
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C1C000C4B400A004A403F81005F950C8032FE4010003012FDE02200003AFDB
+      T0000280401F03100000
+
+#017  LOCCTR 00002C  |          +LDT      #4096             format 4, immediate constant
+  object code : 75101000
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+      PTR        ------   NO       000022 (line 14)
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C1C000C4B400A004A403F81005F950C8032FE4010003012FDE02200003AFDB
+      T0000280401F03100000
+      T00002C0400075101000      <-- open record
+
+#018  LOCCTR 000030  |          &LDA      VALUE             format 6: 16-bit address, 3 bytes
+  object code : 000000
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+      PTR        ------   NO       000022 (line 14)
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C1C000C4B400A004A403F81005F950C8032FE4010003012FDE02200003AFDB
+      T0000280401F03100000
+      T00002C0700F75101000000000
+
+#019  LOCCTR 000033  |          &STA      LIST              format 6 again
+  object code : 0C0003
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+      PTR        ------   NO       000022 (line 14)
+  literal table
+      (no literals yet)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C1C000C4B400A004A403F81005F950C8032FE4010003012FDE02200003AFDB
+      T0000280401F03100000
+      T00002C0700F75101000000000
+      T0000330300F0C0003
+
+#020  LOCCTR 000036  |           LDA      =C'ABC'           literal
+  object code : 032000 (dummy zeros)
+  - =C'ABC' is not known yet: dummy zeros written at 000036, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+      PTR        ------   NO       000022 (line 14)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'ABC'          3    ------   NO      000036 (line 20)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C1C000C4B400A004A403F81005F950C8032FE4010003012FDE02200003AFDB
+      T0000280401F03100000
+      T00002C0700F75101000000000
+      T0000330300F0C0003
+      T00003603000032000      <-- open record
+
+#021  LOCCTR 000039  |           J        @FIRST
+  object code : 3E2FD0
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+      PTR        ------   NO       000022 (line 14)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'ABC'          3    ------   NO      000036 (line 20)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C1C000C4B400A004A403F81005F950C8032FE4010003012FDE02200003AFDB
+      T0000280401F03100000
+      T00002C0700F75101000000000
+      T0000330300F0C0003
+      T000036060000320003E2FD0      <-- open record
+
+#022  LOCCTR 00003C  |  PTR      WORD     FIRST             label operand: never moved
+  object code : 00000C
+  - PTR := 00003C
+  - open T record closed before 1 correction
+  - PTR: rewrite 000022 as 022017 (mask 000)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+      PTR        00003C   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'ABC'          3    ------   NO      000036 (line 20)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C1C000C4B400A004A403F81005F950C8032FE4010003012FDE02200003AFDB
+      T0000280401F03100000
+      T00002C0700F75101000000000
+      T0000330300F0C0003
+      T000036060000320003E2FD0
+      T00002203000022017
+      T00003C0303F00000C
+
+#023  LOCCTR 00003F  |  EXIT     RSUB
+  object code : 4F0000
+  - EXIT := 00003F
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+      PTR        00003C   yes      -
+      EXIT       00003F   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'ABC'          3    ------   NO      000036 (line 20)
+  records so far
+      HTOUR  000000000000
+      T00000003000000007
+      T00000C1C000C4B400A004A403F81005F950C8032FE4010003012FDE02200003AFDB
+      T0000280401F03100000
+      T00002C0700F75101000000000
+      T0000330300F0C0003
+      T000036060000320003E2FD0
+      T00002203000022017
+      T00003C0303F00000C
+      T00003F030004F0000      <-- open record
+
+#024  LOCCTR 000042  |           END      FIRST
+  object code : 414243
+  - =C'ABC' placed at 000042 (3 bytes)
+  - =C'ABC': rewrite 000036 as 032009 (mask 000)
+  - program length 000045, entry point 00000C
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      VALUE      000000   yes      -
+      LIST       000003   yes      -
+      FIRST      00000C   yes      -
+      PTR        00003C   yes      -
+      EXIT       00003F   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'ABC'          3    000042   yes     -
+  records so far
+      HTOUR  000000000045
+      T00000003000000007
+      T00000C1C000C4B400A004A403F81005F950C8032FE4010003012FDE02200003AFDB
+      T0000280401F03100000
+      T00002C0700F75101000000000
+      T0000330300F0C0003
+      T000036060000320003E2FD0
+      T00002203000022017
+      T00003C0303F00000C
+      T00003F060004F0000414243
+      T00003603000032009
+      E00000C
+
+PART 3 - RESULT
+------------------------------------------------------------------------------
+final symbol table
+  SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+  VALUE      000000   yes      -
+  LIST       000003   yes      -
+  FIRST      00000C   yes      -
+  PTR        00003C   yes      -
+  EXIT       00003F   yes      -
+final literal table
+  LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+  =C'ABC'          3    000042   yes     -
+object program
+  HTOUR  000000000045
+  T00000003000000007
+  T00000C1C000C4B400A004A403F81005F950C8032FE4010003012FDE02200003AFDB
+  T0000280401F03100000
+  T00002C0700F75101000000000
+  T0000330300F0C0003
+  T000036060000320003E2FD0
+  T00002203000022017
+  T00003C0303F00000C
+  T00003F060004F0000414243
+  T00003603000032009
+  E00000C
+errors: 0

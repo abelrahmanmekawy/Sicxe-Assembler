@@ -1,0 +1,380 @@
+==============================================================================
+ANVIL  |  one-pass SIC/XE assembler  |  trace
+program TESTFW   start 000000   length 000028   entry 000008   errors 0
+==============================================================================
+
+PART 1 - REARRANGEMENT (R1)
+------------------------------------------------------------------------------
+2 of 4 variables moved under START
+
+  MOVED      MSG      source line 2 -> line 2
+  MOVED      RESULT   source line 3 -> line 3
+  STAYS      PTR      at line 4: a WORD whose operand is a label is never moved
+  STAYS      PTR2     at line 11: a WORD whose operand is a label is never moved
+
+PART 2 - THE PASS, ONE BLOCK PER LINE (R7)
+------------------------------------------------------------------------------
+
+#001  LOCCTR 000000  |  TESTFW   START    0
+  object code : (none)
+  - program 'TESTFW' starts at 000000
+  symbol table
+      (no symbols yet)
+  literal table
+      (no literals yet)
+  records so far
+      HTESTFW000000000000
+
+#002  LOCCTR 000000  |  MSG      BYTE     C'OK'
+  object code : 4F4B
+  - MSG := 000000
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTESTFW000000000000
+      T000000020004F4B      <-- open record
+
+#003  LOCCTR 000002  |  RESULT   RESW     1
+  object code : (none)
+  - RESULT := 000002
+  - reserve 3 bytes, no object code
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+      RESULT     000002   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTESTFW000000000000
+      T000000020004F4B
+
+#004  LOCCTR 000005  |  PTR      WORD     RESULT
+  object code : 000002
+  - PTR := 000005
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+      RESULT     000002   yes      -
+      PTR        000005   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTESTFW000000000000
+      T000000020004F4B
+      T0000050303F000002
+
+#005  LOCCTR 000008  |  FIRST    LDA      #5
+  object code : 010005
+  - FIRST := 000008
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+      RESULT     000002   yes      -
+      PTR        000005   yes      -
+      FIRST      000008   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTESTFW000000000000
+      T000000020004F4B
+      T0000050303F000002
+      T00000803000010005      <-- open record
+
+#006  LOCCTR 00000B  |          +STA      RESULT
+  object code : 0F100002
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+      RESULT     000002   yes      -
+      PTR        000005   yes      -
+      FIRST      000008   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTESTFW000000000000
+      T000000020004F4B
+      T0000050303F000002
+      T0000080701F0100050F100002
+
+#007  LOCCTR 00000F  |          &LDA      RESULT
+  object code : 000002
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+      RESULT     000002   yes      -
+      PTR        000005   yes      -
+      FIRST      000008   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HTESTFW000000000000
+      T000000020004F4B
+      T0000050303F000002
+      T0000080701F0100050F100002
+      T00000F0300F000002
+
+#008  LOCCTR 000012  |          &STA      DONE
+  object code : 0C0000 (dummy zeros)
+  - DONE is not known yet: dummy zeros written at 000012, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+      RESULT     000002   yes      -
+      PTR        000005   yes      -
+      FIRST      000008   yes      -
+      DONE       ------   NO       000012 (line 8)
+  literal table
+      (no literals yet)
+  records so far
+      HTESTFW000000000000
+      T000000020004F4B
+      T0000050303F000002
+      T0000080701F0100050F100002
+      T00000F0300F000002
+      T000012030000C0000      <-- open record
+
+#009  LOCCTR 000015  |           ADD      =X'01'
+  object code : 1B2000 (dummy zeros)
+  - =X'01' is not known yet: dummy zeros written at 000015, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+      RESULT     000002   yes      -
+      PTR        000005   yes      -
+      FIRST      000008   yes      -
+      DONE       ------   NO       000012 (line 8)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =X'01'           1    ------   NO      000015 (line 9)
+  records so far
+      HTESTFW000000000000
+      T000000020004F4B
+      T0000050303F000002
+      T0000080701F0100050F100002
+      T00000F0300F000002
+      T000012060000C00001B2000      <-- open record
+
+#010  LOCCTR 000018  |           JEQ      DONE
+  object code : 332000 (dummy zeros)
+  - DONE is not known yet: dummy zeros written at 000018, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+      RESULT     000002   yes      -
+      PTR        000005   yes      -
+      FIRST      000008   yes      -
+      DONE       ------   NO       000012 (line 8), 000018 (line 10)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =X'01'           1    ------   NO      000015 (line 9)
+  records so far
+      HTESTFW000000000000
+      T000000020004F4B
+      T0000050303F000002
+      T0000080701F0100050F100002
+      T00000F0300F000002
+      T000012090000C00001B2000332000      <-- open record
+
+#011  LOCCTR 00001B  |  PTR2     WORD     DONE
+  object code : 000000 (dummy zeros)
+  - PTR2 := 00001B
+  - DONE is not known yet: dummy zeros written at 00001B, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+      RESULT     000002   yes      -
+      PTR        000005   yes      -
+      FIRST      000008   yes      -
+      DONE       ------   NO       000012 (line 8), 000018 (line 10), 00001B (line 11)
+      PTR2       00001B   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =X'01'           1    ------   NO      000015 (line 9)
+  records so far
+      HTESTFW000000000000
+      T000000020004F4B
+      T0000050303F000002
+      T0000080701F0100050F100002
+      T00000F0300F000002
+      T0000120C0000C00001B2000332000000000      <-- open record
+
+#012  LOCCTR 00001E  |           FLOAT
+  object code : C0
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+      RESULT     000002   yes      -
+      PTR        000005   yes      -
+      FIRST      000008   yes      -
+      DONE       ------   NO       000012 (line 8), 000018 (line 10), 00001B (line 11)
+      PTR2       00001B   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =X'01'           1    ------   NO      000015 (line 9)
+  records so far
+      HTESTFW000000000000
+      T000000020004F4B
+      T0000050303F000002
+      T0000080701F0100050F100002
+      T00000F0300F000002
+      T0000120D0000C00001B2000332000000000C0      <-- open record
+
+#013  LOCCTR 00001F  |           CLEAR    X
+  object code : B410
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+      RESULT     000002   yes      -
+      PTR        000005   yes      -
+      FIRST      000008   yes      -
+      DONE       ------   NO       000012 (line 8), 000018 (line 10), 00001B (line 11)
+      PTR2       00001B   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =X'01'           1    ------   NO      000015 (line 9)
+  records so far
+      HTESTFW000000000000
+      T000000020004F4B
+      T0000050303F000002
+      T0000080701F0100050F100002
+      T00000F0300F000002
+      T0000120F0000C00001B2000332000000000C0B410      <-- open record
+
+#014  LOCCTR 000021  |           ADDK     X,5
+  object code : F81005
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+      RESULT     000002   yes      -
+      PTR        000005   yes      -
+      FIRST      000008   yes      -
+      DONE       ------   NO       000012 (line 8), 000018 (line 10), 00001B (line 11)
+      PTR2       00001B   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =X'01'           1    ------   NO      000015 (line 9)
+  records so far
+      HTESTFW000000000000
+      T000000020004F4B
+      T0000050303F000002
+      T0000080701F0100050F100002
+      T00000F0300F000002
+      T000012120000C00001B2000332000000000C0B410F81005      <-- open record
+
+#015  LOCCTR 000024  |  DONE     RSUB
+  object code : 4F0000
+  - DONE := 000024
+  - open T record closed before 3 corrections
+  - DONE: rewrite 000012 as 0C0024 (mask 00F)
+  - DONE: rewrite 000018 as 332009 (mask 000)
+  - DONE: rewrite 00001B as 000024 (mask 03F)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+      RESULT     000002   yes      -
+      PTR        000005   yes      -
+      FIRST      000008   yes      -
+      DONE       000024   yes      -
+      PTR2       00001B   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =X'01'           1    ------   NO      000015 (line 9)
+  records so far
+      HTESTFW000000000000
+      T000000020004F4B
+      T0000050303F000002
+      T0000080701F0100050F100002
+      T00000F0300F000002
+      T000012120000C00001B2000332000000000C0B410F81005
+      T0000120300F0C0024
+      T00001803000332009
+      T00001B0303F000024
+      T000024030004F0000      <-- open record
+
+#016  LOCCTR 000027  |           LTORG
+  object code : 01
+  - =X'01' placed at 000027 (1 byte)
+  - =X'01': rewrite 000015 as 1B200F (mask 000)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+      RESULT     000002   yes      -
+      PTR        000005   yes      -
+      FIRST      000008   yes      -
+      DONE       000024   yes      -
+      PTR2       00001B   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =X'01'           1    000027   yes     -
+  records so far
+      HTESTFW000000000000
+      T000000020004F4B
+      T0000050303F000002
+      T0000080701F0100050F100002
+      T00000F0300F000002
+      T000012120000C00001B2000332000000000C0B410F81005
+      T0000120300F0C0024
+      T00001803000332009
+      T00001B0303F000024
+      T000024040004F000001
+      T000015030001B200F
+
+#017  LOCCTR 000028  |           END      FIRST
+  object code : (none)
+  - no literal is waiting for a pool
+  - program length 000028, entry point 000008
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      MSG        000000   yes      -
+      RESULT     000002   yes      -
+      PTR        000005   yes      -
+      FIRST      000008   yes      -
+      DONE       000024   yes      -
+      PTR2       00001B   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =X'01'           1    000027   yes     -
+  records so far
+      HTESTFW000000000028
+      T000000020004F4B
+      T0000050303F000002
+      T0000080701F0100050F100002
+      T00000F0300F000002
+      T000012120000C00001B2000332000000000C0B410F81005
+      T0000120300F0C0024
+      T00001803000332009
+      T00001B0303F000024
+      T000024040004F000001
+      T000015030001B200F
+      E000008
+
+PART 3 - RESULT
+------------------------------------------------------------------------------
+final symbol table
+  SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+  MSG        000000   yes      -
+  RESULT     000002   yes      -
+  PTR        000005   yes      -
+  FIRST      000008   yes      -
+  DONE       000024   yes      -
+  PTR2       00001B   yes      -
+final literal table
+  LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+  =X'01'           1    000027   yes     -
+object program
+  HTESTFW000000000028
+  T000000020004F4B
+  T0000050303F000002
+  T0000080701F0100050F100002
+  T00000F0300F000002
+  T000012120000C00001B2000332000000000C0B410F81005
+  T0000120300F0C0024
+  T00001803000332009
+  T00001B0303F000024
+  T000024040004F000001
+  T000015030001B200F
+  E000008
+errors: 0

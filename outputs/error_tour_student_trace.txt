@@ -1,0 +1,300 @@
+==============================================================================
+ANVIL  |  one-pass SIC/XE assembler  |  trace
+program FAULTS   start 000000   length 0111A0   entry 000008   errors 15
+==============================================================================
+
+PART 1 - REARRANGEMENT (R1)
+------------------------------------------------------------------------------
+0 of 2 variables moved under START
+
+  STAYS      A1       at line 3: the label is defined more than once
+  STAYS      A1       at line 4: the label is defined more than once
+
+PART 2 - THE PASS, ONE BLOCK PER LINE (R7)
+------------------------------------------------------------------------------
+
+#001  LOCCTR ------  |  . One of every R8 error
+      (comment line, state unchanged)
+
+#002  LOCCTR 000000  |  FAULTS   START    0
+  object code : (none)
+  - program 'FAULTS' starts at 000000
+  symbol table
+      (no symbols yet)
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+
+#003  LOCCTR 000000  |  A1       RESW     1
+  object code : (none)
+  - A1 := 000000
+  - reserve 3 bytes, no object code
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+
+#004  LOCCTR 000003  |  A1       RESB     2                 duplicate label
+  object code : (none)
+  ** ERROR ** line 4: duplicate label 'A1'
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+
+#005  LOCCTR 000005  |           FOO      A1                unknown instruction
+  object code : (none)
+  ** ERROR ** line 5: unknown instruction 'FOO'
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+
+#006  LOCCTR 000008  |           LDA      @@A1              bad operand
+  object code : (none)
+  ** ERROR ** line 6: '@@A1' is not a label, literal or number (expressions are not supported)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+
+#007  LOCCTR 00000B  |          +ADDR     A,X               wrong prefix
+  object code : (none)
+  ** ERROR ** line 7: prefix '+' is not allowed on format 2 instruction ADDR
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+
+#008  LOCCTR 00000D  |           ADDK     X,256             format 5 constant
+  object code : (none)
+  ** ERROR ** line 8: constant '256' must be a decimal number from 0 to 255
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+
+#009  LOCCTR 000010  |           SUBK     F,1               format 5 register
+  object code : (none)
+  ** ERROR ** line 9: register 'F' is not allowed in format 5 (use A, X, L, B, S or T)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+
+#010  LOCCTR 000013  |          &LDA      A1,X              format 6 indexed
+  object code : (none)
+  ** ERROR ** line 10: indexed addressing (,X) is not possible in format 6
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+
+#011  LOCCTR 000016  |          &LDA      #1                format 6 immediate
+  object code : (none)
+  ** ERROR ** line 11: '#' (immediate) is not possible in format 6
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+
+#012  LOCCTR 000019  |          &LDA      @A1               format 6 indirect
+  object code : (none)
+  ** ERROR ** line 12: '@' (indirect) is not possible in format 6
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+
+#013  LOCCTR 00001C  |          &ADDK     A,1               wrong prefix
+  object code : (none)
+  ** ERROR ** line 13: prefix '&' is not allowed on format 5 instruction ADDK
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+
+#014  LOCCTR 00001F  |           BYTE     X'ABC'            odd number of hex digits
+  object code : (none)
+  ** ERROR ** line 14: odd number of hex digits in X'ABC'
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+
+#015  LOCCTR 000021  |           LDA      MISSING           never defined
+  object code : 032000 (dummy zeros)
+  - MISSING is not known yet: dummy zeros written at 000021, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+      MISSING    ------   NO       000021 (line 15)
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+      T00002103000032000      <-- open record
+
+#016  LOCCTR 000024  |           LDA      FAR               out of range once FAR is known
+  object code : 032000 (dummy zeros)
+  - FAR is not known yet: dummy zeros written at 000024, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+      MISSING    ------   NO       000021 (line 15)
+      FAR        ------   NO       000024 (line 16)
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+      T00002106000032000032000      <-- open record
+
+#017  LOCCTR 000027  |          &LDA      FAR               format 6 address above FFFF
+  object code : 000000 (dummy zeros)
+  - FAR is not known yet: dummy zeros written at 000027, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+      MISSING    ------   NO       000021 (line 15)
+      FAR        ------   NO       000024 (line 16), 000027 (line 17)
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+      T00002109000032000032000000000      <-- open record
+
+#018  LOCCTR 00002A  |           RESB     70000
+  object code : (none)
+  - reserve 70000 bytes, no object code
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+      MISSING    ------   NO       000021 (line 15)
+      FAR        ------   NO       000024 (line 16), 000027 (line 17)
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+      T00002109000032000032000000000
+
+#019  LOCCTR 01119A  |           RSUB                       A1 RSUB takes no operand
+  object code : 4F0000
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+      MISSING    ------   NO       000021 (line 15)
+      FAR        ------   NO       000024 (line 16), 000027 (line 17)
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+      T00002109000032000032000000000
+      T01119A030004F0000      <-- open record
+
+#020  LOCCTR 01119D  |  FAR      RSUB
+  object code : 4F0000
+  - FAR := 01119D
+  - open T record closed before 2 corrections
+  ** ERROR ** line 16: format 3 displacement 70006 is outside -2048..2047 (reference to FAR); no correction written
+  ** ERROR ** line 17: format 6 address 1119D is above FFFF (reference to FAR); no correction written
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+      MISSING    ------   NO       000021 (line 15)
+      FAR        01119D   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS000000000000
+      T00002109000032000032000000000
+      T01119A030004F0000
+      T01119D030004F0000      <-- open record
+
+#021  LOCCTR 0111A0  |           END      NOWHERE
+  object code : (none)
+  - no literal is waiting for a pool
+  ** ERROR ** line 15: undefined symbol 'MISSING' at END (used on line 15)
+  ** ERROR ** line 21: undefined symbol 'NOWHERE' in the END operand
+  - program length 0111A0, entry point 000008
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      A1         000000   yes      -
+      MISSING    ------   NO       000021 (line 15)
+      FAR        01119D   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HFAULTS0000000111A0
+      T00002109000032000032000000000
+      T01119A030004F0000
+      T01119D030004F0000
+      E000008
+
+PART 3 - RESULT
+------------------------------------------------------------------------------
+final symbol table
+  SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+  A1         000000   yes      -
+  MISSING    ------   NO       000021 (line 15)
+  FAR        01119D   yes      -
+final literal table
+  (no literals yet)
+object program
+  HFAULTS0000000111A0
+  T00002109000032000032000000000
+  T01119A030004F0000
+  T01119D030004F0000
+  E000008
+errors: 15
+  line 4 (source line 4) [duplicate label] duplicate label 'A1'
+  line 5 (source line 5) [unknown instruction] unknown instruction 'FOO'
+  line 6 (source line 6) [bad operand] '@@A1' is not a label, literal or number (expressions are not supported)
+  line 7 (source line 7) [wrong prefix] prefix '+' is not allowed on format 2 instruction ADDR
+  line 8 (source line 8) [format 5 error] constant '256' must be a decimal number from 0 to 255
+  line 9 (source line 9) [format 5 error] register 'F' is not allowed in format 5 (use A, X, L, B, S or T)
+  line 10 (source line 10) [format 6 error] indexed addressing (,X) is not possible in format 6
+  line 11 (source line 11) [format 6 error] '#' (immediate) is not possible in format 6
+  line 12 (source line 12) [format 6 error] '@' (indirect) is not possible in format 6
+  line 13 (source line 13) [wrong prefix] prefix '&' is not allowed on format 5 instruction ADDK
+  line 14 (source line 14) [odd hex digits] odd number of hex digits in X'ABC'
+  line 16 (source line 16) [displacement out of range] format 3 displacement 70006 is outside -2048..2047 (reference to FAR); no correction written
+  line 17 (source line 17) [format 6 error] format 6 address 1119D is above FFFF (reference to FAR); no correction written
+  line 15 (source line 15) [undefined symbol] undefined symbol 'MISSING' at END (used on line 15)
+  line 21 (source line 21) [undefined symbol] undefined symbol 'NOWHERE' in the END operand

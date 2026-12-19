@@ -1,0 +1,8 @@
+TESTFW.txt|TESTFW (course test file)|The official test program; its object file matches the reference TESTFW_obj.txt
+stock_count.asm|Stock count|Fixed-column program with literals, variables to move, formats 4, 5 and 6
+all_formats.asm|All six formats|Every format and every addressing mode in one short program
+forward_refs.asm|Forward references|One symbol referenced many ways, then corrected record by record
+range_limit.asm|Range limit|A variable that stays put because moving it would break a displacement
+spec_mask.asm|Spec mask example|The relocation-mask example of section R6
+error_tour.asm|Error tour|One of every error the assembler reports (R8)
+TESTFW_sample.txt|TESTFW-style program|Fixed-column COPY-like program: base-free, with a 4096-byte buffer that blocks one move

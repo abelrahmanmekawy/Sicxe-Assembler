@@ -1,0 +1,962 @@
+==============================================================================
+ANVIL  |  one-pass SIC/XE assembler  |  trace
+program STOCK    start 002000   length 000069   entry 002013   errors 0
+==============================================================================
+
+PART 1 - REARRANGEMENT (R1)
+------------------------------------------------------------------------------
+6 of 6 variables moved under START
+
+  MOVED      TOTAL    source line 28 -> line 2
+  MOVED      COUNT    source line 29 -> line 3
+  MOVED      LIMIT    source line 30 -> line 4
+  MOVED      MSG      source line 31 -> line 5
+  MOVED      RETADR   source line 32 -> line 6
+  MOVED      TABLE    source line 33 -> line 7
+
+PART 2 - THE PASS, ONE BLOCK PER LINE (R7)
+------------------------------------------------------------------------------
+
+#001  LOCCTR 002000  |  STOCK    START    2000              count the items of a table and report the total
+  object code : (none)
+  - program 'STOCK' starts at 002000
+  symbol table
+      (no symbols yet)
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+
+#002  LOCCTR 002000  |  TOTAL    RESW     1
+  object code : (none)
+  - TOTAL := 002000
+  - reserve 3 bytes, no object code
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+
+#003  LOCCTR 002003  |  COUNT    WORD     12
+  object code : 00000C
+  - COUNT := 002003
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030300000000C      <-- open record
+
+#004  LOCCTR 002006  |  LIMIT    WORD     100
+  object code : 000064
+  - LIMIT := 002006
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064      <-- open record
+
+#005  LOCCTR 002009  |  MSG      RESB     4
+  object code : (none)
+  - MSG := 002009
+  - reserve 4 bytes, no object code
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+
+#006  LOCCTR 00200D  |  RETADR   RESW     1
+  object code : (none)
+  - RETADR := 00200D
+  - reserve 3 bytes, no object code
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+
+#007  LOCCTR 002010  |  TABLE    WORD     10
+  object code : 00000A
+  - TABLE := 002010
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020100300000000A      <-- open record
+
+#008  LOCCTR 002013  |  BEGIN    LDX      #0                index register starts at zero
+  object code : 050000
+  - BEGIN := 002013
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020100600000000A050000      <-- open record
+
+#009  LOCCTR 002016  |           LDT      COUNT             number of bytes to scan
+  object code : 772FEA
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020100900000000A050000772FEA      <-- open record
+
+#010  LOCCTR 002019  |           LDS      #3                stride: one WORD per entry
+  object code : 6D0003
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020100C00000000A050000772FEA6D0003      <-- open record
+
+#011  LOCCTR 00201C  |           CLEAR    A                 running total
+  object code : B400
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020100E00000000A050000772FEA6D0003B400      <-- open record
+
+#012  LOCCTR 00201E  |  SCAN     ADD      TABLE,X           add one entry
+  object code : 1BAFEF
+  - SCAN := 00201E
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101100000000A050000772FEA6D0003B4001BAFEF      <-- open record
+
+#013  LOCCTR 002021  |           ADDR     S,X               step the index
+  object code : 9041
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101300000000A050000772FEA6D0003B4001BAFEF9041      <-- open record
+
+#014  LOCCTR 002023  |           COMPR    X,T               done yet?
+  object code : A015
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101500000000A050000772FEA6D0003B4001BAFEF9041A015      <-- open record
+
+#015  LOCCTR 002025  |           JLT      SCAN
+  object code : 3B2FF6
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101800000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF6      <-- open record
+
+#016  LOCCTR 002028  |           STA      TOTAL             keep the total
+  object code : 0F2FD5
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5      <-- open record
+
+#017  LOCCTR 00202B  |          +JSUB     SHOW              report it (format 4)
+  object code : 4B100000 (dummy zeros)
+  - SHOW is not known yet: dummy zeros written at 00202B, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       ------   NO       00202B (line 17)
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B040004B100000      <-- open record
+
+#018  LOCCTR 00202F  |          &LDA      LIMIT             format 6: 16-bit address
+  object code : 002006
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       ------   NO       00202B (line 17)
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+
+#019  LOCCTR 002032  |           COMP     #100
+  object code : 290064
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       ------   NO       00202B (line 17)
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T00203203000290064      <-- open record
+
+#020  LOCCTR 002035  |           JGT      WARN
+  object code : 372000 (dummy zeros)
+  - WARN is not known yet: dummy zeros written at 002035, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       ------   NO       00202B (line 17)
+      WARN       ------   NO       002035 (line 20)
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T00203206000290064372000      <-- open record
+
+#021  LOCCTR 002038  |           ADDK     A,1               format 5: add a constant to a register
+  object code : F80001
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       ------   NO       00202B (line 17)
+      WARN       ------   NO       002035 (line 20)
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T00203209000290064372000F80001      <-- open record
+
+#022  LOCCTR 00203B  |           J        FINISH
+  object code : 3F2000 (dummy zeros)
+  - FINISH is not known yet: dummy zeros written at 00203B, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       ------   NO       00202B (line 17)
+      WARN       ------   NO       002035 (line 20)
+      FINISH     ------   NO       00203B (line 22)
+  literal table
+      (no literals yet)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000      <-- open record
+
+#023  LOCCTR 00203E  |  WARN     LDA      =C'OVER'          literal, first used before any pool
+  object code : 032000 (dummy zeros)
+  - WARN := 00203E
+  - open T record closed before 1 correction
+  - WARN: rewrite 002035 as 372006 (mask 000)
+  - =C'OVER' is not known yet: dummy zeros written at 00203E, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       ------   NO       00202B (line 17)
+      WARN       00203E   yes      -
+      FINISH     ------   NO       00203B (line 22)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'OVER'         4    ------   NO      00203E (line 23)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000
+      T00203503000372006
+      T00203E03000032000      <-- open record
+
+#024  LOCCTR 002041  |           STA      MSG
+  object code : 0F2FC5
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       ------   NO       00202B (line 17)
+      WARN       00203E   yes      -
+      FINISH     ------   NO       00203B (line 22)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'OVER'         4    ------   NO      00203E (line 23)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000
+      T00203503000372006
+      T00203E060000320000F2FC5      <-- open record
+
+#025  LOCCTR 002044  |  FINISH   LDL      RETADR
+  object code : 0B2FC6
+  - FINISH := 002044
+  - open T record closed before 1 correction
+  - FINISH: rewrite 00203B as 3F2006 (mask 000)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       ------   NO       00202B (line 17)
+      WARN       00203E   yes      -
+      FINISH     002044   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'OVER'         4    ------   NO      00203E (line 23)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000
+      T00203503000372006
+      T00203E060000320000F2FC5
+      T00203B030003F2006
+      T002044030000B2FC6      <-- open record
+
+#026  LOCCTR 002047  |           RSUB
+  object code : 4F0000
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       ------   NO       00202B (line 17)
+      WARN       00203E   yes      -
+      FINISH     002044   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'OVER'         4    ------   NO      00203E (line 23)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000
+      T00203503000372006
+      T00203E060000320000F2FC5
+      T00203B030003F2006
+      T002044060000B2FC64F0000      <-- open record
+
+#027  LOCCTR 00204A  |           LTORG                      literal pool goes here
+  object code : 4F564552
+  - =C'OVER' placed at 00204A (4 bytes)
+  - =C'OVER': rewrite 00203E as 032009 (mask 000)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       ------   NO       00202B (line 17)
+      WARN       00203E   yes      -
+      FINISH     002044   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'OVER'         4    00204A   yes     -
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000
+      T00203503000372006
+      T00203E060000320000F2FC5
+      T00203B030003F2006
+      T0020440A0000B2FC64F00004F564552
+      T00203E03000032009
+
+#028  LOCCTR 00204E  |  SHOW     CLEAR    X                 subroutine: print the total
+  object code : B410
+  - SHOW := 00204E
+  - open T record closed before 1 correction
+  - SHOW: rewrite 00202B as 4B10204E (mask 01F)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       00204E   yes      -
+      WARN       00203E   yes      -
+      FINISH     002044   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'OVER'         4    00204A   yes     -
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000
+      T00203503000372006
+      T00203E060000320000F2FC5
+      T00203B030003F2006
+      T0020440A0000B2FC64F00004F564552
+      T00203E03000032009
+      T00202B0401F4B10204E
+      T00204E02000B410      <-- open record
+
+#029  LOCCTR 002050  |           LDA      TOTAL
+  object code : 032FAD
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       00204E   yes      -
+      WARN       00203E   yes      -
+      FINISH     002044   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'OVER'         4    00204A   yes     -
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000
+      T00203503000372006
+      T00203E060000320000F2FC5
+      T00203B030003F2006
+      T0020440A0000B2FC64F00004F564552
+      T00203E03000032009
+      T00202B0401F4B10204E
+      T00204E05000B410032FAD      <-- open record
+
+#030  LOCCTR 002053  |  SHOWLP   TD       =X'05'            is the printer ready?
+  object code : E32000 (dummy zeros)
+  - SHOWLP := 002053
+  - =X'05' is not known yet: dummy zeros written at 002053, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       00204E   yes      -
+      WARN       00203E   yes      -
+      FINISH     002044   yes      -
+      SHOWLP     002053   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'OVER'         4    00204A   yes     -
+      =X'05'           1    ------   NO      002053 (line 30)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000
+      T00203503000372006
+      T00203E060000320000F2FC5
+      T00203B030003F2006
+      T0020440A0000B2FC64F00004F564552
+      T00203E03000032009
+      T00202B0401F4B10204E
+      T00204E08000B410032FADE32000      <-- open record
+
+#031  LOCCTR 002056  |           JEQ      SHOWLP
+  object code : 332FFA
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       00204E   yes      -
+      WARN       00203E   yes      -
+      FINISH     002044   yes      -
+      SHOWLP     002053   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'OVER'         4    00204A   yes     -
+      =X'05'           1    ------   NO      002053 (line 30)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000
+      T00203503000372006
+      T00203E060000320000F2FC5
+      T00203B030003F2006
+      T0020440A0000B2FC64F00004F564552
+      T00203E03000032009
+      T00202B0401F4B10204E
+      T00204E0B000B410032FADE32000332FFA      <-- open record
+
+#032  LOCCTR 002059  |           WD       =X'05'
+  object code : DF2000 (dummy zeros)
+  - =X'05' is not known yet: dummy zeros written at 002059, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       00204E   yes      -
+      WARN       00203E   yes      -
+      FINISH     002044   yes      -
+      SHOWLP     002053   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'OVER'         4    00204A   yes     -
+      =X'05'           1    ------   NO      002053 (line 30), 002059 (line 32)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000
+      T00203503000372006
+      T00203E060000320000F2FC5
+      T00203B030003F2006
+      T0020440A0000B2FC64F00004F564552
+      T00203E03000032009
+      T00202B0401F4B10204E
+      T00204E0E000B410032FADE32000332FFADF2000      <-- open record
+
+#033  LOCCTR 00205C  |           RSUB
+  object code : 4F0000
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       00204E   yes      -
+      WARN       00203E   yes      -
+      FINISH     002044   yes      -
+      SHOWLP     002053   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'OVER'         4    00204A   yes     -
+      =X'05'           1    ------   NO      002053 (line 30), 002059 (line 32)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000
+      T00203503000372006
+      T00203E060000320000F2FC5
+      T00203B030003F2006
+      T0020440A0000B2FC64F00004F564552
+      T00203E03000032009
+      T00202B0401F4B10204E
+      T00204E11000B410032FADE32000332FFADF20004F0000      <-- open record
+
+#034  LOCCTR 00205F  |           WORD     20
+  object code : 000014
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       00204E   yes      -
+      WARN       00203E   yes      -
+      FINISH     002044   yes      -
+      SHOWLP     002053   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'OVER'         4    00204A   yes     -
+      =X'05'           1    ------   NO      002053 (line 30), 002059 (line 32)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000
+      T00203503000372006
+      T00203E060000320000F2FC5
+      T00203B030003F2006
+      T0020440A0000B2FC64F00004F564552
+      T00203E03000032009
+      T00202B0401F4B10204E
+      T00204E14000B410032FADE32000332FFADF20004F0000000014      <-- open record
+
+#035  LOCCTR 002062  |           WORD     30
+  object code : 00001E
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       00204E   yes      -
+      WARN       00203E   yes      -
+      FINISH     002044   yes      -
+      SHOWLP     002053   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'OVER'         4    00204A   yes     -
+      =X'05'           1    ------   NO      002053 (line 30), 002059 (line 32)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000
+      T00203503000372006
+      T00203E060000320000F2FC5
+      T00203B030003F2006
+      T0020440A0000B2FC64F00004F564552
+      T00203E03000032009
+      T00202B0401F4B10204E
+      T00204E17000B410032FADE32000332FFADF20004F000000001400001E      <-- open record
+
+#036  LOCCTR 002065  |           WORD     40
+  object code : 000028
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       00204E   yes      -
+      WARN       00203E   yes      -
+      FINISH     002044   yes      -
+      SHOWLP     002053   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'OVER'         4    00204A   yes     -
+      =X'05'           1    ------   NO      002053 (line 30), 002059 (line 32)
+  records so far
+      HSTOCK 002000000000
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000
+      T00203503000372006
+      T00203E060000320000F2FC5
+      T00203B030003F2006
+      T0020440A0000B2FC64F00004F564552
+      T00203E03000032009
+      T00202B0401F4B10204E
+      T00204E1A000B410032FADE32000332FFADF20004F000000001400001E000028      <-- open record
+
+#037  LOCCTR 002068  |           END      BEGIN
+  object code : 05
+  - =X'05' placed at 002068 (1 byte)
+  - =X'05': rewrite 002053 as E32012 (mask 000)
+  - =X'05': rewrite 002059 as DF200C (mask 000)
+  - program length 000069, entry point 002013
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      TOTAL      002000   yes      -
+      COUNT      002003   yes      -
+      LIMIT      002006   yes      -
+      MSG        002009   yes      -
+      RETADR     00200D   yes      -
+      TABLE      002010   yes      -
+      BEGIN      002013   yes      -
+      SCAN       00201E   yes      -
+      SHOW       00204E   yes      -
+      WARN       00203E   yes      -
+      FINISH     002044   yes      -
+      SHOWLP     002053   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'OVER'         4    00204A   yes     -
+      =X'05'           1    002068   yes     -
+  records so far
+      HSTOCK 002000000069
+      T0020030600000000C000064
+      T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+      T00202B0700F4B100000002006
+      T0020320C000290064372000F800013F2000
+      T00203503000372006
+      T00203E060000320000F2FC5
+      T00203B030003F2006
+      T0020440A0000B2FC64F00004F564552
+      T00203E03000032009
+      T00202B0401F4B10204E
+      T00204E1B000B410032FADE32000332FFADF20004F000000001400001E00002805
+      T00205303000E32012
+      T00205903000DF200C
+      E002013
+
+PART 3 - RESULT
+------------------------------------------------------------------------------
+final symbol table
+  SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+  TOTAL      002000   yes      -
+  COUNT      002003   yes      -
+  LIMIT      002006   yes      -
+  MSG        002009   yes      -
+  RETADR     00200D   yes      -
+  TABLE      002010   yes      -
+  BEGIN      002013   yes      -
+  SCAN       00201E   yes      -
+  SHOW       00204E   yes      -
+  WARN       00203E   yes      -
+  FINISH     002044   yes      -
+  SHOWLP     002053   yes      -
+final literal table
+  LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+  =C'OVER'         4    00204A   yes     -
+  =X'05'           1    002068   yes     -
+object program
+  HSTOCK 002000000069
+  T0020030600000000C000064
+  T0020101B00000000A050000772FEA6D0003B4001BAFEF9041A0153B2FF60F2FD5
+  T00202B0700F4B100000002006
+  T0020320C000290064372000F800013F2000
+  T00203503000372006
+  T00203E060000320000F2FC5
+  T00203B030003F2006
+  T0020440A0000B2FC64F00004F564552
+  T00203E03000032009
+  T00202B0401F4B10204E
+  T00204E1B000B410032FADE32000332FFADF20004F000000001400001E00002805
+  T00205303000E32012
+  T00205903000DF200C
+  E002013
+errors: 0

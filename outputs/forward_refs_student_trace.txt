@@ -1,0 +1,287 @@
+==============================================================================
+ANVIL  |  one-pass SIC/XE assembler  |  trace
+program CHAIN    start 001000   length 00002A   entry 001000   errors 0
+==============================================================================
+
+PART 1 - REARRANGEMENT (R1)
+------------------------------------------------------------------------------
+no labeled variable definitions were considered
+
+PART 2 - THE PASS, ONE BLOCK PER LINE (R7)
+------------------------------------------------------------------------------
+
+#001  LOCCTR ------  |  . One label and two literals referenced early, then corrected record by record
+      (comment line, state unchanged)
+
+#002  LOCCTR 001000  |  CHAIN    START    1000
+  object code : (none)
+  - program 'CHAIN' starts at 001000
+  symbol table
+      (no symbols yet)
+  literal table
+      (no literals yet)
+  records so far
+      HCHAIN 001000000000
+
+#003  LOCCTR 001000  |  BEGIN    JSUB     TARGET            format 3 forward reference
+  object code : 4B2000 (dummy zeros)
+  - BEGIN := 001000
+  - TARGET is not known yet: dummy zeros written at 001000, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      BEGIN      001000   yes      -
+      TARGET     ------   NO       001000 (line 3)
+  literal table
+      (no literals yet)
+  records so far
+      HCHAIN 001000000000
+      T001000030004B2000      <-- open record
+
+#004  LOCCTR 001003  |          +JSUB     TARGET            format 4 forward reference
+  object code : 4B100000 (dummy zeros)
+  - TARGET is not known yet: dummy zeros written at 001003, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      BEGIN      001000   yes      -
+      TARGET     ------   NO       001000 (line 3), 001003 (line 4)
+  literal table
+      (no literals yet)
+  records so far
+      HCHAIN 001000000000
+      T001000070004B20004B100000      <-- open record
+
+#005  LOCCTR 001007  |          &JSUB     TARGET            format 6 forward reference
+  object code : 480000 (dummy zeros)
+  - TARGET is not known yet: dummy zeros written at 001007, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      BEGIN      001000   yes      -
+      TARGET     ------   NO       001000 (line 3), 001003 (line 4), 001007 (line 5)
+  literal table
+      (no literals yet)
+  records so far
+      HCHAIN 001000000000
+      T0010000A0004B20004B100000480000      <-- open record
+
+#006  LOCCTR 00100A  |           LDA      =C'ONE'           literal, first use
+  object code : 032000 (dummy zeros)
+  - =C'ONE' is not known yet: dummy zeros written at 00100A, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      BEGIN      001000   yes      -
+      TARGET     ------   NO       001000 (line 3), 001003 (line 4), 001007 (line 5)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'ONE'          3    ------   NO      00100A (line 6)
+  records so far
+      HCHAIN 001000000000
+      T0010000D0004B20004B100000480000032000      <-- open record
+
+#007  LOCCTR 00100D  |          +LDS      =C'ONE'           same literal, second use
+  object code : 6F100000 (dummy zeros)
+  - =C'ONE' is not known yet: dummy zeros written at 00100D, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      BEGIN      001000   yes      -
+      TARGET     ------   NO       001000 (line 3), 001003 (line 4), 001007 (line 5)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'ONE'          3    ------   NO      00100A (line 6), 00100D (line 7)
+  records so far
+      HCHAIN 001000000000
+      T001000110004B20004B1000004800000320006F100000      <-- open record
+
+#008  LOCCTR 001011  |          &LDT      =X'0F'            another literal
+  object code : 740000 (dummy zeros)
+  - =X'0F' is not known yet: dummy zeros written at 001011, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      BEGIN      001000   yes      -
+      TARGET     ------   NO       001000 (line 3), 001003 (line 4), 001007 (line 5)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'ONE'          3    ------   NO      00100A (line 6), 00100D (line 7)
+      =X'0F'           1    ------   NO      001011 (line 8)
+  records so far
+      HCHAIN 001000000000
+      T001000140004B20004B1000004800000320006F100000740000      <-- open record
+
+#009  LOCCTR 001014  |           WORD     TARGET            WORD with a label operand
+  object code : 000000 (dummy zeros)
+  - TARGET is not known yet: dummy zeros written at 001014, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      BEGIN      001000   yes      -
+      TARGET     ------   NO       001000 (line 3), 001003 (line 4), 001007 (line 5), 001014 (line 9)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'ONE'          3    ------   NO      00100A (line 6), 00100D (line 7)
+      =X'0F'           1    ------   NO      001011 (line 8)
+  records so far
+      HCHAIN 001000000000
+      T001000170004B20004B1000004800000320006F100000740000000000      <-- open record
+
+#010  LOCCTR 001017  |           J        TARGET
+  object code : 3F2000 (dummy zeros)
+  - TARGET is not known yet: dummy zeros written at 001017, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      BEGIN      001000   yes      -
+      TARGET     ------   NO       001000 (line 3), 001003 (line 4), 001007 (line 5), 001014 (line 9), 001017 (line 10)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'ONE'          3    ------   NO      00100A (line 6), 00100D (line 7)
+      =X'0F'           1    ------   NO      001011 (line 8)
+  records so far
+      HCHAIN 001000000000
+      T0010001A0004B20004B1000004800000320006F1000007400000000003F2000      <-- open record
+
+#011  LOCCTR 00101A  |           LTORG                      pool 1 is placed here
+  object code : 4F4E45 0F
+  - =C'ONE' placed at 00101A (3 bytes)
+  - =X'0F' placed at 00101D (1 byte)
+  - =C'ONE': rewrite 00100A as 03200D (mask 000)
+  - =C'ONE': rewrite 00100D as 6F10101A (mask 01F)
+  - =X'0F': rewrite 001011 as 74101D (mask 00F)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      BEGIN      001000   yes      -
+      TARGET     ------   NO       001000 (line 3), 001003 (line 4), 001007 (line 5), 001014 (line 9), 001017 (line 10)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'ONE'          3    00101A   yes     -
+      =X'0F'           1    00101D   yes     -
+  records so far
+      HCHAIN 001000000000
+      T0010001E0004B20004B1000004800000320006F1000007400000000003F20004F4E450F
+      T00100A0300003200D
+      T00100D0401F6F10101A
+      T0010110300F74101D
+
+#012  LOCCTR 00101E  |           LDA      =C'ONE'           backward reference to a placed literal
+  object code : 032FF9
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      BEGIN      001000   yes      -
+      TARGET     ------   NO       001000 (line 3), 001003 (line 4), 001007 (line 5), 001014 (line 9), 001017 (line 10)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'ONE'          3    00101A   yes     -
+      =X'0F'           1    00101D   yes     -
+  records so far
+      HCHAIN 001000000000
+      T0010001E0004B20004B1000004800000320006F1000007400000000003F20004F4E450F
+      T00100A0300003200D
+      T00100D0401F6F10101A
+      T0010110300F74101D
+      T00101E03000032FF9      <-- open record
+
+#013  LOCCTR 001021  |           LDA      =C'TWO'           a new literal, waits for pool 2
+  object code : 032000 (dummy zeros)
+  - =C'TWO' is not known yet: dummy zeros written at 001021, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      BEGIN      001000   yes      -
+      TARGET     ------   NO       001000 (line 3), 001003 (line 4), 001007 (line 5), 001014 (line 9), 001017 (line 10)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'ONE'          3    00101A   yes     -
+      =X'0F'           1    00101D   yes     -
+      =C'TWO'          3    ------   NO      001021 (line 13)
+  records so far
+      HCHAIN 001000000000
+      T0010001E0004B20004B1000004800000320006F1000007400000000003F20004F4E450F
+      T00100A0300003200D
+      T00100D0401F6F10101A
+      T0010110300F74101D
+      T00101E06000032FF9032000      <-- open record
+
+#014  LOCCTR 001024  |  TARGET   RSUB
+  object code : 4F0000
+  - TARGET := 001024
+  - open T record closed before 5 corrections
+  - TARGET: rewrite 001000 as 4B2021 (mask 000)
+  - TARGET: rewrite 001003 as 4B101024 (mask 01F)
+  - TARGET: rewrite 001007 as 481024 (mask 00F)
+  - TARGET: rewrite 001014 as 001024 (mask 03F)
+  - TARGET: rewrite 001017 as 3F200A (mask 000)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      BEGIN      001000   yes      -
+      TARGET     001024   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'ONE'          3    00101A   yes     -
+      =X'0F'           1    00101D   yes     -
+      =C'TWO'          3    ------   NO      001021 (line 13)
+  records so far
+      HCHAIN 001000000000
+      T0010001E0004B20004B1000004800000320006F1000007400000000003F20004F4E450F
+      T00100A0300003200D
+      T00100D0401F6F10101A
+      T0010110300F74101D
+      T00101E06000032FF9032000
+      T001000030004B2021
+      T0010030401F4B101024
+      T0010070300F481024
+      T0010140303F001024
+      T001017030003F200A
+      T001024030004F0000      <-- open record
+
+#015  LOCCTR 001027  |           END      BEGIN
+  object code : 54574F
+  - =C'TWO' placed at 001027 (3 bytes)
+  - =C'TWO': rewrite 001021 as 032003 (mask 000)
+  - program length 00002A, entry point 001000
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      BEGIN      001000   yes      -
+      TARGET     001024   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'ONE'          3    00101A   yes     -
+      =X'0F'           1    00101D   yes     -
+      =C'TWO'          3    001027   yes     -
+  records so far
+      HCHAIN 00100000002A
+      T0010001E0004B20004B1000004800000320006F1000007400000000003F20004F4E450F
+      T00100A0300003200D
+      T00100D0401F6F10101A
+      T0010110300F74101D
+      T00101E06000032FF9032000
+      T001000030004B2021
+      T0010030401F4B101024
+      T0010070300F481024
+      T0010140303F001024
+      T001017030003F200A
+      T001024060004F000054574F
+      T00102103000032003
+      E001000
+
+PART 3 - RESULT
+------------------------------------------------------------------------------
+final symbol table
+  SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+  BEGIN      001000   yes      -
+  TARGET     001024   yes      -
+final literal table
+  LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+  =C'ONE'          3    00101A   yes     -
+  =X'0F'           1    00101D   yes     -
+  =C'TWO'          3    001027   yes     -
+object program
+  HCHAIN 00100000002A
+  T0010001E0004B20004B1000004800000320006F1000007400000000003F20004F4E450F
+  T00100A0300003200D
+  T00100D0401F6F10101A
+  T0010110300F74101D
+  T00101E06000032FF9032000
+  T001000030004B2021
+  T0010030401F4B101024
+  T0010070300F481024
+  T0010140303F001024
+  T001017030003F200A
+  T001024060004F000054574F
+  T00102103000032003
+  E001000
+errors: 0

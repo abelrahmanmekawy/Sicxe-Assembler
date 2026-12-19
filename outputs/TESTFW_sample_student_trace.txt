@@ -1,0 +1,1349 @@
+==============================================================================
+ANVIL  |  one-pass SIC/XE assembler  |  trace
+program COPYX    start 001000   length 001081   entry 001006   errors 0
+==============================================================================
+
+PART 1 - REARRANGEMENT (R1)
+------------------------------------------------------------------------------
+2 of 4 variables moved under START
+
+  MOVED      RETADR   source line 17 -> line 2
+  MOVED      LENGTH   source line 18 -> line 3
+  STAYS      BUFFER   at line 19: 'FIRST STL RETADR' (source line 2) would need displacement -4105, outside -2048..2047
+  STAYS      INPUT    at line 34: 'RLOOP TD INPUT' (source line 24) would need displacement -4158, outside -2048..2047
+
+PART 2 - THE PASS, ONE BLOCK PER LINE (R7)
+------------------------------------------------------------------------------
+
+#001  LOCCTR 001000  |  COPYX    START    1000              fixed-column layout like TESTFW
+  object code : (none)
+  - program 'COPYX' starts at 001000
+  symbol table
+      (no symbols yet)
+  literal table
+      (no literals yet)
+  records so far
+      HCOPYX 001000000000
+
+#002  LOCCTR 001000  |  RETADR   RESW     1
+  object code : (none)
+  - RETADR := 001000
+  - reserve 3 bytes, no object code
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HCOPYX 001000000000
+
+#003  LOCCTR 001003  |  LENGTH   RESW     1
+  object code : (none)
+  - LENGTH := 001003
+  - reserve 3 bytes, no object code
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HCOPYX 001000000000
+
+#004  LOCCTR 001006  |  FIRST    STL      RETADR            save the return address
+  object code : 172FF7
+  - FIRST := 001006
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HCOPYX 001000000000
+      T00100603000172FF7      <-- open record
+
+#005  LOCCTR 001009  |           LDB      #LENGTH           load the base register with a constant
+  object code : 692FF7
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+  literal table
+      (no literals yet)
+  records so far
+      HCOPYX 001000000000
+      T00100606000172FF7692FF7      <-- open record
+
+#006  LOCCTR 00100C  |  CLOOP   +JSUB     RDREC             read a record
+  object code : 4B100000 (dummy zeros)
+  - CLOOP := 00100C
+  - RDREC is not known yet: dummy zeros written at 00100C, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      ------   NO       00100C (line 6)
+  literal table
+      (no literals yet)
+  records so far
+      HCOPYX 001000000000
+      T0010060A000172FF7692FF74B100000      <-- open record
+
+#007  LOCCTR 001010  |           LDA      LENGTH
+  object code : 032FF0
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      ------   NO       00100C (line 6)
+  literal table
+      (no literals yet)
+  records so far
+      HCOPYX 001000000000
+      T0010060D000172FF7692FF74B100000032FF0      <-- open record
+
+#008  LOCCTR 001013  |           COMP     #0
+  object code : 290000
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      ------   NO       00100C (line 6)
+  literal table
+      (no literals yet)
+  records so far
+      HCOPYX 001000000000
+      T00100610000172FF7692FF74B100000032FF0290000      <-- open record
+
+#009  LOCCTR 001016  |           JEQ      ENDFIL
+  object code : 332000 (dummy zeros)
+  - ENDFIL is not known yet: dummy zeros written at 001016, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      ------   NO       00100C (line 6)
+      ENDFIL     ------   NO       001016 (line 9)
+  literal table
+      (no literals yet)
+  records so far
+      HCOPYX 001000000000
+      T00100613000172FF7692FF74B100000032FF0290000332000      <-- open record
+
+#010  LOCCTR 001019  |          +JSUB     WRREC
+  object code : 4B100000 (dummy zeros)
+  - WRREC is not known yet: dummy zeros written at 001019, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      ------   NO       00100C (line 6)
+      ENDFIL     ------   NO       001016 (line 9)
+      WRREC      ------   NO       001019 (line 10)
+  literal table
+      (no literals yet)
+  records so far
+      HCOPYX 001000000000
+      T00100617000172FF7692FF74B100000032FF02900003320004B100000      <-- open record
+
+#011  LOCCTR 00101D  |           J        CLOOP
+  object code : 3F2FEC
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      ------   NO       00100C (line 6)
+      ENDFIL     ------   NO       001016 (line 9)
+      WRREC      ------   NO       001019 (line 10)
+  literal table
+      (no literals yet)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC      <-- open record
+
+#012  LOCCTR 001020  |  ENDFIL   LDA      =C'EOF'
+  object code : 032000 (dummy zeros)
+  - ENDFIL := 001020
+  - open T record closed before 1 correction
+  - ENDFIL: rewrite 001016 as 332007 (mask 000)
+  - =C'EOF' is not known yet: dummy zeros written at 001020, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      ------   NO       00100C (line 6)
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    ------   NO      001020 (line 12)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T00102003000032000      <-- open record
+
+#013  LOCCTR 001023  |           STA      BUFFER
+  object code : 0F2000 (dummy zeros)
+  - BUFFER is not known yet: dummy zeros written at 001023, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      ------   NO       00100C (line 6)
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10)
+      BUFFER     ------   NO       001023 (line 13)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    ------   NO      001020 (line 12)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020060000320000F2000      <-- open record
+
+#014  LOCCTR 001026  |           LDA      #3
+  object code : 010003
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      ------   NO       00100C (line 6)
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10)
+      BUFFER     ------   NO       001023 (line 13)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    ------   NO      001020 (line 12)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020090000320000F2000010003      <-- open record
+
+#015  LOCCTR 001029  |           STA      LENGTH
+  object code : 0F2FD7
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      ------   NO       00100C (line 6)
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10)
+      BUFFER     ------   NO       001023 (line 13)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    ------   NO      001020 (line 12)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T0010200C0000320000F20000100030F2FD7      <-- open record
+
+#016  LOCCTR 00102C  |          +JSUB     WRREC
+  object code : 4B100000 (dummy zeros)
+  - WRREC is not known yet: dummy zeros written at 00102C, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      ------   NO       00100C (line 6)
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     ------   NO       001023 (line 13)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    ------   NO      001020 (line 12)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020100000320000F20000100030F2FD74B100000      <-- open record
+
+#017  LOCCTR 001030  |           J        @RETADR
+  object code : 3E2FCD
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      ------   NO       00100C (line 6)
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     ------   NO       001023 (line 13)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    ------   NO      001020 (line 12)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020130000320000F20000100030F2FD74B1000003E2FCD      <-- open record
+
+#018  LOCCTR 001033  |           LTORG
+  object code : 454F46
+  - =C'EOF' placed at 001033 (3 bytes)
+  - =C'EOF': rewrite 001020 as 032010 (mask 000)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      ------   NO       00100C (line 6)
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     ------   NO       001023 (line 13)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+
+#019  LOCCTR 001036  |  BUFFER   RESB     4096
+  object code : (none)
+  - BUFFER := 001036
+  - open T record closed before 1 correction
+  - BUFFER: rewrite 001023 as 0F2010 (mask 000)
+  - reserve 4096 bytes, no object code
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      ------   NO       00100C (line 6)
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+
+#020  LOCCTR 002036  |  RDREC    CLEAR    X
+  object code : B410
+  - RDREC := 002036
+  - open T record closed before 1 correction
+  - RDREC: rewrite 00100C as 4B102036 (mask 01F)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T00203602000B410      <-- open record
+
+#021  LOCCTR 002038  |           CLEAR    A
+  object code : B400
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T00203604000B410B400      <-- open record
+
+#022  LOCCTR 00203A  |           CLEAR    S
+  object code : B440
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T00203606000B410B400B440      <-- open record
+
+#023  LOCCTR 00203C  |          +LDT      #4096
+  object code : 75101000
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020360A000B410B400B44075101000      <-- open record
+
+#024  LOCCTR 002040  |  RLOOP    TD       INPUT
+  object code : E32000 (dummy zeros)
+  - RLOOP := 002040
+  - INPUT is not known yet: dummy zeros written at 002040, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      ------   NO       002040 (line 24)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020360D000B410B400B44075101000E32000      <-- open record
+
+#025  LOCCTR 002043  |           JEQ      RLOOP
+  object code : 332FFA
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      ------   NO       002040 (line 24)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T00203610000B410B400B44075101000E32000332FFA      <-- open record
+
+#026  LOCCTR 002046  |           RD       INPUT
+  object code : DB2000 (dummy zeros)
+  - INPUT is not known yet: dummy zeros written at 002046, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      ------   NO       002040 (line 24), 002046 (line 26)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T00203613000B410B400B44075101000E32000332FFADB2000      <-- open record
+
+#027  LOCCTR 002049  |           COMPR    A,S
+  object code : A004
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      ------   NO       002040 (line 24), 002046 (line 26)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T00203615000B410B400B44075101000E32000332FFADB2000A004      <-- open record
+
+#028  LOCCTR 00204B  |           JEQ      EXIT
+  object code : 332000 (dummy zeros)
+  - EXIT is not known yet: dummy zeros written at 00204B, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      ------   NO       002040 (line 24), 002046 (line 26)
+      EXIT       ------   NO       00204B (line 28)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T00203618000B410B400B44075101000E32000332FFADB2000A004332000      <-- open record
+
+#029  LOCCTR 00204E  |          +STCH     BUFFER,X
+  object code : 57901036
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      ------   NO       002040 (line 24), 002046 (line 26)
+      EXIT       ------   NO       00204B (line 28)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+
+#030  LOCCTR 002052  |           TIXR     T
+  object code : B850
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      ------   NO       002040 (line 24), 002046 (line 26)
+      EXIT       ------   NO       00204B (line 28)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205202000B850      <-- open record
+
+#031  LOCCTR 002054  |           JLT      RLOOP
+  object code : 3B2FE9
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      ------   NO       002040 (line 24), 002046 (line 26)
+      EXIT       ------   NO       00204B (line 28)
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9      <-- open record
+
+#032  LOCCTR 002057  |  EXIT    +STX      LENGTH
+  object code : 13101003
+  - EXIT := 002057
+  - open T record closed before 1 correction
+  - EXIT: rewrite 00204B as 332009 (mask 000)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      ------   NO       002040 (line 24), 002046 (line 26)
+      EXIT       002057   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9
+      T00204B03000332009
+      T0020570401F13101003
+
+#033  LOCCTR 00205B  |           RSUB
+  object code : 4F0000
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      ------   NO       002040 (line 24), 002046 (line 26)
+      EXIT       002057   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9
+      T00204B03000332009
+      T0020570401F13101003
+      T00205B030004F0000      <-- open record
+
+#034  LOCCTR 00205E  |  INPUT    BYTE     X'F1'
+  object code : F1
+  - INPUT := 00205E
+  - open T record closed before 2 corrections
+  - INPUT: rewrite 002040 as E3201B (mask 000)
+  - INPUT: rewrite 002046 as DB2015 (mask 000)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      ------   NO       001019 (line 10), 00102C (line 16)
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      00205E   yes      -
+      EXIT       002057   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9
+      T00204B03000332009
+      T0020570401F13101003
+      T00205B030004F0000
+      T00204003000E3201B
+      T00204603000DB2015
+      T00205E01000F1      <-- open record
+
+#035  LOCCTR 00205F  |  WRREC    CLEAR    X
+  object code : B410
+  - WRREC := 00205F
+  - open T record closed before 2 corrections
+  - WRREC: rewrite 001019 as 4B10205F (mask 01F)
+  - WRREC: rewrite 00102C as 4B10205F (mask 01F)
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      00205F   yes      -
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      00205E   yes      -
+      EXIT       002057   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9
+      T00204B03000332009
+      T0020570401F13101003
+      T00205B030004F0000
+      T00204003000E3201B
+      T00204603000DB2015
+      T00205E01000F1
+      T0010190401F4B10205F
+      T00102C0401F4B10205F
+      T00205F02000B410      <-- open record
+
+#036  LOCCTR 002061  |          +LDT      LENGTH
+  object code : 77101003
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      00205F   yes      -
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      00205E   yes      -
+      EXIT       002057   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9
+      T00204B03000332009
+      T0020570401F13101003
+      T00205B030004F0000
+      T00204003000E3201B
+      T00204603000DB2015
+      T00205E01000F1
+      T0010190401F4B10205F
+      T00102C0401F4B10205F
+      T00205F0601FB41077101003
+
+#037  LOCCTR 002065  |  WLOOP    TD       =X'05'
+  object code : E32000 (dummy zeros)
+  - WLOOP := 002065
+  - =X'05' is not known yet: dummy zeros written at 002065, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      00205F   yes      -
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      00205E   yes      -
+      EXIT       002057   yes      -
+      WLOOP      002065   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+      =X'05'           1    ------   NO      002065 (line 37)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9
+      T00204B03000332009
+      T0020570401F13101003
+      T00205B030004F0000
+      T00204003000E3201B
+      T00204603000DB2015
+      T00205E01000F1
+      T0010190401F4B10205F
+      T00102C0401F4B10205F
+      T00205F0601FB41077101003
+      T00206503000E32000      <-- open record
+
+#038  LOCCTR 002068  |           JEQ      WLOOP
+  object code : 332FFA
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      00205F   yes      -
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      00205E   yes      -
+      EXIT       002057   yes      -
+      WLOOP      002065   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+      =X'05'           1    ------   NO      002065 (line 37)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9
+      T00204B03000332009
+      T0020570401F13101003
+      T00205B030004F0000
+      T00204003000E3201B
+      T00204603000DB2015
+      T00205E01000F1
+      T0010190401F4B10205F
+      T00102C0401F4B10205F
+      T00205F0601FB41077101003
+      T00206506000E32000332FFA      <-- open record
+
+#039  LOCCTR 00206B  |          +LDCH     BUFFER,X
+  object code : 53901036
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      00205F   yes      -
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      00205E   yes      -
+      EXIT       002057   yes      -
+      WLOOP      002065   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+      =X'05'           1    ------   NO      002065 (line 37)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9
+      T00204B03000332009
+      T0020570401F13101003
+      T00205B030004F0000
+      T00204003000E3201B
+      T00204603000DB2015
+      T00205E01000F1
+      T0010190401F4B10205F
+      T00102C0401F4B10205F
+      T00205F0601FB41077101003
+      T0020650A01FE32000332FFA53901036
+
+#040  LOCCTR 00206F  |           WD       =X'05'
+  object code : DF2000 (dummy zeros)
+  - =X'05' is not known yet: dummy zeros written at 00206F, reference queued
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      00205F   yes      -
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      00205E   yes      -
+      EXIT       002057   yes      -
+      WLOOP      002065   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+      =X'05'           1    ------   NO      002065 (line 37), 00206F (line 40)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9
+      T00204B03000332009
+      T0020570401F13101003
+      T00205B030004F0000
+      T00204003000E3201B
+      T00204603000DB2015
+      T00205E01000F1
+      T0010190401F4B10205F
+      T00102C0401F4B10205F
+      T00205F0601FB41077101003
+      T0020650A01FE32000332FFA53901036
+      T00206F03000DF2000      <-- open record
+
+#041  LOCCTR 002072  |           TIXR     T
+  object code : B850
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      00205F   yes      -
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      00205E   yes      -
+      EXIT       002057   yes      -
+      WLOOP      002065   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+      =X'05'           1    ------   NO      002065 (line 37), 00206F (line 40)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9
+      T00204B03000332009
+      T0020570401F13101003
+      T00205B030004F0000
+      T00204003000E3201B
+      T00204603000DB2015
+      T00205E01000F1
+      T0010190401F4B10205F
+      T00102C0401F4B10205F
+      T00205F0601FB41077101003
+      T0020650A01FE32000332FFA53901036
+      T00206F05000DF2000B850      <-- open record
+
+#042  LOCCTR 002074  |           JLT      WLOOP
+  object code : 3B2FEE
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      00205F   yes      -
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      00205E   yes      -
+      EXIT       002057   yes      -
+      WLOOP      002065   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+      =X'05'           1    ------   NO      002065 (line 37), 00206F (line 40)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9
+      T00204B03000332009
+      T0020570401F13101003
+      T00205B030004F0000
+      T00204003000E3201B
+      T00204603000DB2015
+      T00205E01000F1
+      T0010190401F4B10205F
+      T00102C0401F4B10205F
+      T00205F0601FB41077101003
+      T0020650A01FE32000332FFA53901036
+      T00206F08000DF2000B8503B2FEE      <-- open record
+
+#043  LOCCTR 002077  |           ADDK     A,1
+  object code : F80001
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      00205F   yes      -
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      00205E   yes      -
+      EXIT       002057   yes      -
+      WLOOP      002065   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+      =X'05'           1    ------   NO      002065 (line 37), 00206F (line 40)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9
+      T00204B03000332009
+      T0020570401F13101003
+      T00205B030004F0000
+      T00204003000E3201B
+      T00204603000DB2015
+      T00205E01000F1
+      T0010190401F4B10205F
+      T00102C0401F4B10205F
+      T00205F0601FB41077101003
+      T0020650A01FE32000332FFA53901036
+      T00206F0B000DF2000B8503B2FEEF80001      <-- open record
+
+#044  LOCCTR 00207A  |          &LDS      LENGTH
+  object code : 6C1003
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      00205F   yes      -
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      00205E   yes      -
+      EXIT       002057   yes      -
+      WLOOP      002065   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+      =X'05'           1    ------   NO      002065 (line 37), 00206F (line 40)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9
+      T00204B03000332009
+      T0020570401F13101003
+      T00205B030004F0000
+      T00204003000E3201B
+      T00204603000DB2015
+      T00205E01000F1
+      T0010190401F4B10205F
+      T00102C0401F4B10205F
+      T00205F0601FB41077101003
+      T0020650A01FE32000332FFA53901036
+      T00206F0E00FDF2000B8503B2FEEF800016C1003
+
+#045  LOCCTR 00207D  |           RSUB
+  object code : 4F0000
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      00205F   yes      -
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      00205E   yes      -
+      EXIT       002057   yes      -
+      WLOOP      002065   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+      =X'05'           1    ------   NO      002065 (line 37), 00206F (line 40)
+  records so far
+      HCOPYX 001000000000
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9
+      T00204B03000332009
+      T0020570401F13101003
+      T00205B030004F0000
+      T00204003000E3201B
+      T00204603000DB2015
+      T00205E01000F1
+      T0010190401F4B10205F
+      T00102C0401F4B10205F
+      T00205F0601FB41077101003
+      T0020650A01FE32000332FFA53901036
+      T00206F0E00FDF2000B8503B2FEEF800016C1003
+      T00207D030004F0000      <-- open record
+
+#046  LOCCTR 002080  |           END      FIRST
+  object code : 05
+  - =X'05' placed at 002080 (1 byte)
+  - =X'05': rewrite 002065 as E32018 (mask 000)
+  - =X'05': rewrite 00206F as DF200E (mask 000)
+  - program length 001081, entry point 001006
+  symbol table
+      SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+      RETADR     001000   yes      -
+      LENGTH     001003   yes      -
+      FIRST      001006   yes      -
+      CLOOP      00100C   yes      -
+      RDREC      002036   yes      -
+      ENDFIL     001020   yes      -
+      WRREC      00205F   yes      -
+      BUFFER     001036   yes      -
+      RLOOP      002040   yes      -
+      INPUT      00205E   yes      -
+      EXIT       002057   yes      -
+      WLOOP      002065   yes      -
+  literal table
+      LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+      =C'EOF'          3    001033   yes     -
+      =X'05'           1    002080   yes     -
+  records so far
+      HCOPYX 001000001081
+      T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+      T00101603000332007
+      T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+      T00102003000032010
+      T001023030000F2010
+      T00100C0401F4B102036
+      T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+      T00205205000B8503B2FE9
+      T00204B03000332009
+      T0020570401F13101003
+      T00205B030004F0000
+      T00204003000E3201B
+      T00204603000DB2015
+      T00205E01000F1
+      T0010190401F4B10205F
+      T00102C0401F4B10205F
+      T00205F0601FB41077101003
+      T0020650A01FE32000332FFA53901036
+      T00206F0E00FDF2000B8503B2FEEF800016C1003
+      T00207D040004F000005
+      T00206503000E32018
+      T00206F03000DF200E
+      E001006
+
+PART 3 - RESULT
+------------------------------------------------------------------------------
+final symbol table
+  SYMBOL     ADDRESS  DEFINED  PENDING REFERENCES
+  RETADR     001000   yes      -
+  LENGTH     001003   yes      -
+  FIRST      001006   yes      -
+  CLOOP      00100C   yes      -
+  RDREC      002036   yes      -
+  ENDFIL     001020   yes      -
+  WRREC      00205F   yes      -
+  BUFFER     001036   yes      -
+  RLOOP      002040   yes      -
+  INPUT      00205E   yes      -
+  EXIT       002057   yes      -
+  WLOOP      002065   yes      -
+final literal table
+  LITERAL          LEN  ADDRESS  PLACED  PENDING REFERENCES
+  =C'EOF'          3    001033   yes     -
+  =X'05'           1    002080   yes     -
+object program
+  HCOPYX 001000001081
+  T0010061A000172FF7692FF74B100000032FF02900003320004B1000003F2FEC
+  T00101603000332007
+  T001020160000320000F20000100030F2FD74B1000003E2FCD454F46
+  T00102003000032010
+  T001023030000F2010
+  T00100C0401F4B102036
+  T0020361C01FB410B400B44075101000E32000332FFADB2000A00433200057901036
+  T00205205000B8503B2FE9
+  T00204B03000332009
+  T0020570401F13101003
+  T00205B030004F0000
+  T00204003000E3201B
+  T00204603000DB2015
+  T00205E01000F1
+  T0010190401F4B10205F
+  T00102C0401F4B10205F
+  T00205F0601FB41077101003
+  T0020650A01FE32000332FFA53901036
+  T00206F0E00FDF2000B8503B2FEEF800016C1003
+  T00207D040004F000005
+  T00206503000E32018
+  T00206F03000DF200E
+  E001006
+errors: 0
