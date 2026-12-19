@@ -1,6 +1,5 @@
 # Anvil: a one-pass SIC/XE assembler
 
-**Team 3**: Karim Ahmed (241000436), Mohamed Wael (241003030), Abdelrahman Mekawy (241003018), Mahmoud Eskandarany (241002587)
 
 Anvil is a one-pass assembler for the modified SIC/XE machine of the course project (formats 1 to 6,
 literals, forward references with correction records, and a half-byte relocation mask). It comes with a
